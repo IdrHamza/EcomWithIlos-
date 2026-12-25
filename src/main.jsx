@@ -82,13 +82,6 @@ function App() {
       <div className="loader-bottom"><img src="/images/ilos-logo.png" alt="ILOS ART"/><span>LOADING THE GOOD STUFF <i /></span></div>
       <button className="skip-loader">SKIP <ArrowRight size={15}/></button>
     </div>}
-    <div className="announcement" role="img" aria-label="FU*CK NORMAL ✳ YESR BI CHIDA ✳ ART IS MAGIC ✳ MADE BY HAND, WITH FEELINGS">
-      <div className="announcement-track" aria-hidden="true">
-        {[0, 1].map((copy) => <div className="announcement-group" key={copy}>
-          <span>FU*CK NORMAL</span><i><img src="/images/glaces.png" alt="" /></i><span>YESR BI CHIDA</span><i><img src="/images/glaces.png" alt="" /></i><span>ART IS MAGIC</span><i><img src="/images/glaces.png" alt="" /></i><span>MADE BY HAND, WITH FEELINGS</span><i><img src="/images/glaces.png" alt="" /></i>
-        </div>)}
-      </div>
-    </div>
     <header className="header">
       <button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       <a className="brand" href="#top"><img src="/images/ilos-logo.png" alt="ILOS ART logo"/></a>
@@ -106,7 +99,7 @@ function App() {
         <div className="hero-art"><img src={heroImage || '/images/product-editorial.png'} alt="Featured ILOS product"/><div className="art-stamp">GOOD<br/>ART<br/><b>ONLY</b><span>✳</span></div><span className="side-note">A LITTLE NOISE<br/>FOR YOUR SPACE</span></div>
         <div className="hero-index"><span>CASABLANCA / EVERYWHERE</span><span>EST. MMXXIV</span></div>
       </section>
-      <section className="ticker" aria-label="Store motto"><div>ART FOR YOUR EVERYDAY <span>✳</span> MADE BY HAND, WITH FEELING <span>✳</span> STAY A LITTLE WILD <span>✳</span> ART FOR YOUR EVERYDAY <span>✳</span></div></section>
+      <section className="ticker" aria-label="FU*CK NORMAL, YESR BI CHIDA, ART IS MAGIC, MADE BY HAND, WITH FEELINGS"><div className="ticker-track" aria-hidden="true">{[0, 1].map((copy) => <div className="ticker-group" key={copy}><span>FU*CK NORMAL</span><i><img src="/images/glaces.png" alt=""/></i><span>YESR BI CHIDA</span><i><img src="/images/glaces.png" alt=""/></i><span>ART IS MAGIC</span><i><img src="/images/glaces.png" alt=""/></i><span>MADE BY HAND, WITH FEELINGS</span><i><img src="/images/glaces.png" alt=""/></i></div>)}</div></section>
       <section className="shop section-wrap" id="shop">
         <div className="section-heading"><div><div className="eyebrow">01 / THE DROP</div><h2>GOOD THINGS<br/><em>IN THE WILD.</em></h2></div><p>Small batch. Big feeling.<br/>Pick the piece that feels like you.</p></div>
         <div className="filters" role="tablist" aria-label="Product categories">{categories.map((c) => <button key={c} className={active === c ? 'filter active' : 'filter'} onClick={() => setActive(c)}>{c}<span>{c === 'All objects' ? String(inventory.length).padStart(2, '0') : String(inventory.filter((p) => p.category === c).length).padStart(2, '0')}</span></button>)}</div>
